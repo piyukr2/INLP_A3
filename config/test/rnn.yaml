@@ -1,0 +1,45 @@
+experiment:
+  seed: 42
+  device: auto
+
+data:
+  plain_path: data/plain.txt
+  cipher_path: data/cipher_00.txt
+
+model:
+  embed_dim: 256
+  hidden_dim: 512
+  dropout: 0.2
+
+training:
+  epochs: 1
+  batch_size: 64
+  lr: 0.001
+  seq_len: 256
+  stride: 64
+  train_ratio: 0.8
+  val_ratio: 0.1
+  use_amp: true
+  resume: false
+  num_workers: 2
+  prefetch_factor: 4
+
+checkpoint:
+  local_path: checkpoints/test_task1_rnn.pt
+  load_source: local
+  push_to_hf: false
+  hf_repo_id: piyukr26/inlp-a3-task1-rnn
+  hf_filename: task1_rnn.pt
+  hf_token: null
+
+tracking:
+  use_wandb: false
+  project: inlp-a3
+  run_name: test_task1_rnn
+
+output:
+  base_dir: outputs
+  result_path: outputs/results/test_task1_rnn.txt
+  log_path: outputs/logs/test_task1_rnn_train.json
+  plot_path: outputs/plots/test_task1_rnn_loss.png
+  sample_count: 3

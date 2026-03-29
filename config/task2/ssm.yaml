@@ -1,0 +1,43 @@
+experiment:
+  seed: 42
+  device: auto
+
+data:
+  plain_path: data/plain.txt
+  lowercase: false
+  min_freq: 3
+
+model:
+  embed_dim: 256
+  state_dim: 384
+  context_size: 16
+
+training:
+  epochs: 20
+  batch_size: 256
+  lr: 0.001
+  train_ratio: 0.8
+  val_ratio: 0.1
+  use_amp: true
+  resume: true
+  num_workers: 4
+  prefetch_factor: 4
+
+checkpoint:
+  local_path: checkpoints/task2_ssm.pt
+  load_source: hf
+  push_to_hf: true
+  hf_repo_id: piyukr26/inlp-a3-task2-ssm
+  hf_filename: task2_ssm.pt
+  hf_token: null
+
+tracking:
+  use_wandb: true
+  project: inlp-a3
+  run_name: task2_ssm
+
+output:
+  base_dir: outputs
+  result_path: outputs/results/task2_ssm.txt
+  log_path: outputs/logs/task2_ssm_train.json
+  plot_path: outputs/plots/task2_ssm_loss.png

@@ -1,0 +1,41 @@
+experiment:
+  seed: 42
+  device: auto
+
+data:
+  plain_path: data/plain.txt
+  cipher_pattern: data/cipher_0{}.txt
+  noise_levels: [1, 2, 3, 4]
+
+decryption:
+  source: hf
+  local_path: checkpoints/task1_lstm.pt
+  hf_repo_id: piyukr26/inlp-a3-task1-lstm
+  hf_filename: task1_lstm.pt
+  hf_token: null
+  decode_seq_len: 256
+
+lm:
+  source: hf
+  local_path: checkpoints/task2_bilstm.pt
+  hf_repo_id: piyukr26/inlp-a3-task2-bilstm
+  hf_filename: task2_bilstm.pt
+  hf_token: null
+
+pipeline:
+  lm_type: bilstm
+  mlm_seq_len: 64
+  replace_threshold: 0.85
+  use_amp: true
+  decode_batch_chunks: 256
+  bilstm_ppl_batch_size: 256
+
+tracking:
+  use_wandb: true
+  project: inlp-a3
+  run_name: task3_bilstm
+
+output:
+  base_dir: outputs
+  result_path: outputs/results/task3_bilstm.txt
+  log_path: outputs/logs/task3_bilstm_metrics.json
